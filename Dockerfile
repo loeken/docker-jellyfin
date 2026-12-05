@@ -1,4 +1,4 @@
-FROM alpine:3.25@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1 as builder
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc as builder
 
 # Required for compiling ffmpeg with VAAPI/QSV
 RUN apk add --no-cache \
@@ -45,7 +45,7 @@ RUN make -j$(nproc)
 RUN make install DESTDIR=/output
 
 
-FROM alpine:3.25@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # Install runtime dependencies for Jellyfin and VAAPI/QSV
 RUN apk add --no-cache \
